@@ -24,6 +24,30 @@
           "value": "本款追问在给定联合作用量边缘和熵下界时，若每个自由度的协方差面积尺度都等于共同的辛频率，能否确定完整的概率律。"
         }
       },
+      "review": {
+        "boundary_cases": "The class may lack a feasible product comparator. Density equality is up to reference null sets, the real floor excludes negative infinite entropy, and the comparator's common spectrum is part of its attainment obligation.",
+        "correspondence": {
+          "conclusion": "G itself has a positive common frequency and attains every block bound. Any admissible F attaining every bound at its independently quantified positive common frequency has the law of G.",
+          "correspondence": "Both language versions and the Lean conclusion give comparator attainment and uniqueness of the attaining probability law.",
+          "definitions": "Use angular length, positive action volume, the actual Cartesian covariance, within-pair area scales and a constant positive Williamson spectrum.",
+          "hypotheses": "Fix n ≥ 2, real entropy floor s and joint action density r. Assume an admissible phase-uniform product comparator G.",
+          "reviewer": "site-review-zsuAEQO6DgVD3AMS9I3-ibveB03L-AgD0tXyYppeCXc",
+          "scope": "The source is the static state-law assertion in clause (iii). Clauses (i), (ii), the per-orbit inequality itself and the subsequent semigroup fixed-point claim have distinct statements.",
+          "source_statement": "Conjecture 3.22(iii) identifies the existing phase-equipartitioned product state as the unique state attaining the bounds in Problem 3.17(b) for all degrees of freedom."
+        },
+        "dependencies": "Use the paper's conventions, the action–angle chart of Lemma 2.3, conditional uniformity in Definition 2.4, Williamson form in Theorem 3.13, block area in Theorem 3.16 and the equal-spectrum bound of Problem 3.17(b).",
+        "domains": "Finite dimension at least two, circular angles, strictly positive actions, probability densities and admissible states with finite, positive-definite actual covariance.",
+        "evidence": {
+          "audit_sha256": "909b7dbfa462d9283b7d2f59e17769567d86c0fddde5fd0623b0c97b065e791c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fc08a07f4370308056b224fc80d6946ca189918ba7a38b22a3ccdf218922eb71"
+        },
+        "nonvacuity": "The fixed Blueprint constructs two admissible states at n = 2, s = 0 and a common joint exponential action marginal. Each attains all bounds at frequency one and their probability laws differ.",
+        "preparer": "site-publication-fbfd31578efd15df51df2093eeda79a8fc16030d",
+        "reviewer": "site-review-zsuAEQO6DgVD3AMS9I3-ibveB03L-AgD0tXyYppeCXc",
+        "source_sha256": "614886fd6e0138970333070be07ae2b8db24387d328fa695f058b6fc1799336f",
+        "target_digest": "7674d643761b57a7a7ef8629fd77cf69da0c99f0f15834a0f8252a1b85f7d55f"
+      },
       "source": {
         "authors": [
           "Ivo D. Dinov"
@@ -34,7 +58,7 @@
         "revision": "fbfd31578efd15df51df2093eeda79a8fc16030d",
         "sha256": "614886fd6e0138970333070be07ae2b8db24387d328fa695f058b6fc1799336f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7674d643761b57a7a7ef8629fd77cf69da0c99f0f15834a0f8252a1b85f7d55f"
     }
   }
