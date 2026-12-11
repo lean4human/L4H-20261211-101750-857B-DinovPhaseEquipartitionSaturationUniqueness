@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-101750-857B-DinovPhaseEquipartitionSaturationUniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 2$, real entropy threshold $s$, and joint action density $r$ on $(0,\\infty)^n$, consider the states of entropy at least $s$ whose joint action marginal is $r$. Suppose this class contains a phase-equipartitioned product state $G$. Whenever the covariance of $G$ lies on a symplectic orbit with all frequencies equal to some $\\nu>0$, does $G$ attain $u_j(G)=\\nu$ for every $j$? Is $G$ the unique state in the class that simultaneously attains the bounds of Problem Three point Seventeen, part b? In detail, for each $\\nu>0$, if a state $F$ in the class has all symplectic frequencies equal to $\\nu$ and $u_j(F)=\\nu$ for all $j$, must $F$ and $G$ have the same probability law?",
+          "title": "Dinov’s conjecture on uniqueness of saturation under phase equipartition",
+          "value": "The clause asks whether equality of all within-pair covariance area scales with the common symplectic frequency determines the entire probability law at a fixed action marginal and entropy threshold."
+        },
+        "zh": {
+          "statement": "任取整数 $n\\ge 2$、实数熵阈值 $s$ 和 $(0,\\infty)^n$ 上的联合作用量密度 $r$。考虑熵至少为 $s$ 且联合作用量边缘密度为 $r$ 的状态。设这个类中存在相位均分乘积态 $G$。当 $G$ 的协方差属于全部辛频率均为某个 $\\nu>0$ 的辛轨道时，是否每个 $j$ 都满足 $u_j(G)=\\nu$？$G$ 是否是该类中唯一同时饱和问题三点十七第二款各自由度界的状态？具体说，对每个 $\\nu>0$，若类中某状态 $F$ 的所有辛频率均为 $\\nu$，且对所有 $j$ 都有 $u_j(F)=\\nu$，是否必有 $F$ 与 $G$ 的概率律相同？",
+          "title": "迪诺夫相位均分猜想中的饱和唯一性",
+          "value": "本款追问在给定联合作用量边缘和熵下界时，若每个自由度的协方差面积尺度都等于共同的辛频率，能否确定完整的概率律。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivo D. Dinov"
+        ],
+        "locator": "Section Three point Five, Conjecture Three point Twenty-Two, clause three, page thirteen. The cited bound is Problem Three point Seventeen, part b, page eleven.",
+        "path": "README.md",
+        "prior_credit": "Ivo D. Dinov posed the clause. The fixed Trureturing Blueprint credits the fourth-harmonic counterexample to Wenlin Zhang, Haobo Ma and Ivo D. Dinov.",
+        "revision": "a9dfbf0dc2360325bdafb36933390d708b721a73",
+        "sha256": "4764ab606d507c918d65b213dde1f161eee888fc2d344f6bf2ba0107e6e7cc60"
+      },
+      "state": "preparing",
+      "target_digest": "4b7c8102637241894456f06ccae64db84e13e345f954b2837dc9776a4a836776"
+    }
+  }
 }
