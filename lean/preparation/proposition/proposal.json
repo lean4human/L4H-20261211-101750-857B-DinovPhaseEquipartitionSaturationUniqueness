@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 2$, real entropy threshold $s$, and joint action density $r$ on $(0,\\infty)^n$, consider the states of entropy at least $s$ whose joint action marginal is $r$.",
+      "id": "common-class",
+      "lean_fragment": "    ∀ (s : ℝ) (r : Actions → ℝ) (G : Coordinates → ℝ),\n      Measurable r → (∀ᵐ J ∂actionBase, 0 ≤ r J) → IsProbabilityMeasure (actionLaw r) →\n      admissible s r G → phaseUniformProduct r G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state has a measurable probability density $f$ on $\\mathbb T^n\\times(0,\\infty)^n$ that is nonnegative almost everywhere.",
+      "id": "probability-densities",
+      "lean_fragment": "    let admissible (s : ℝ) (r : Actions → ℝ) (f : Coordinates → ℝ) : Prop :=\n      Measurable f ∧ (∀ᵐ x ∂base, 0 ≤ f x) ∧ IsProbabilityMeasure (law f) ∧\n      Measure.map actionProjection (law f) = actionLaw r ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reference measure is $d\\boldsymbol\\theta\\,d\\mathbf J$, where each angle has length measure of total mass $2\\pi$ and the positive actions have Lebesgue measure. Its entropy is $S[f]=-\\int f\\log f\\,d\\boldsymbol\\theta\\,d\\mathbf J$, with $0\\log 0=0$, and $f\\log f$ must be integrable.",
+      "id": "reference-volume-entropy",
+      "lean_fragment": "    let entropy (f : Coordinates → ℝ) : ℝ :=\n      -(∫ x, f x * Real.log (f x) ∂base)\n    let admissible (s : ℝ) (r : Actions → ℝ) (f : Coordinates → ℝ) : Prop :=\n      Measurable f ∧ (∀ᵐ x ∂base, 0 ≤ f x) ∧ IsProbabilityMeasure (law f) ∧\n      Measure.map actionProjection (law f) = actionLaw r ∧\n      Integrable (fun x => f x * Real.log (f x)) base ∧ s ≤ entropy f ∧\n      (∀ i : Index, MemLp (coord i) 2 (cartesianLaw f)) ∧ (covariance f).PosDef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Cartesian coordinates have finite second moments and their full covariance matrix $\\Sigma_f$ is positive definite. For the $j$th pair, $u_j(f)=\\sqrt{\\det((\\Sigma_f)_{jj})}$, where $(\\Sigma_f)_{jj}$ denotes its two-by-two principal block and the determinant is taken on that block.",
+      "id": "covariance-area",
+      "lean_fragment": "    let uncertainty (f : Coordinates → ℝ) (j : Fin n) : ℝ :=\n      let C := covariance f\n      Real.sqrt (C (j, false) (j, false) * C (j, true) (j, true) -\n        C (j, false) (j, true) * C (j, true) (j, false))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A phase-equipartitioned product state has density $r(\\mathbf J)/(2\\pi)^n$ almost everywhere, where $r(\\mathbf J)=\\prod_{j=1}^{n}r_j(J_j)$ almost everywhere for one-dimensional probability densities $r_j$.",
+      "id": "product-comparator",
+      "lean_fragment": "    let phaseUniformProduct (r : Actions → ℝ) (g : Coordinates → ℝ) : Prop :=\n      (g =ᵐ[base] fun x => r (actionProjection x) / (2 * Real.pi) ^ n) ∧\n      ∃ a : Fin n → ℝ → ℝ,\n        (∀ j : Fin n, Measurable (a j) ∧ (∀ᵐ J ∂actionVolume, 0 ≤ a j J) ∧\n          IsProbabilityMeasure (actionVolume.withDensity (fun J => ENNReal.ofReal (a j J)))) ∧\n        (r =ᵐ[actionBase] fun J => Finset.prod Finset.univ (fun j : Fin n => a j (J j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equal symplectic frequencies $\\nu>0$ mean there exists a real matrix $A$ with $A\\Omega A^{\\mathsf T}=\\Omega$ and $A\\Sigma_f A^{\\mathsf T}=\\nu I_{2n}$",
+      "id": "common-spectrum",
+      "lean_fragment": "    let omega : Matrix Index Index ℝ := fun i k =>\n      if i.1 = k.1 then\n        if i.2 = k.2 then 0 else if i.2 then -1 else 1\n      else 0\n    let uniformSpectrum (ν : ℝ) (f : Coordinates → ℝ) : Prop :=\n      ∃ S : Matrix Index Index ℝ,\n        S * omega * S.transpose = omega ∧\n        S * covariance f * S.transpose = Matrix.diagonal (fun _ : Index => ν)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $G$ itself have a common symplectic frequency $\\nu_G>0$ and satisfy $u_j(G)=\\nu_G$ for every $j$?",
+      "id": "comparator-attainment",
+      "lean_fragment": "      (∃ ν : ℝ, 0 < ν ∧ uniformSpectrum ν G ∧ ∀ j : Fin n, uncertainty G j = ν) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If a state $F$ in the class has a common symplectic frequency $\\nu_F>0$ and satisfies $u_j(F)=\\nu_F$ for every $j$, must $F$ have the same action–angle probability law as $G$?",
+      "id": "uniqueness-of-laws",
+      "lean_fragment": "      (∀ (ν : ℝ) (F : Coordinates → ℝ), 0 < ν → admissible s r F →\n        uniformSpectrum ν F → (∀ j : Fin n, uncertainty F j = ν) → law F = law G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fbfd31578efd15df51df2093eeda79a8fc16030d",
+  "reading": {
+    "en": {
+      "contribution": "The clause asserts that the phase-equipartitioned product comparator itself simultaneously attains the per-degree-of-freedom bound and that every simultaneous attaining state has its probability law.",
+      "credit": "Ivo D. Dinov posed this clause in arXiv:2607.07851v1. The fixed Trureturing Blueprint credits the fourth-harmonic written counterexample to Wenlin Zhang, Haobo Ma and Ivo D. Dinov.",
+      "motivation": "At a fixed joint action marginal and entropy floor, the conjecture asks whether equality in each within-pair covariance area bound determines the entire state law.",
+      "statement": "For every integer $n\\ge 2$, real entropy threshold $s$, and joint action density $r$ on $(0,\\infty)^n$, consider the states of entropy at least $s$ whose joint action marginal is $r$. Suppose this class contains a phase-equipartitioned product state $G$. Is $G$ the unique state in the class that simultaneously attains the bounds of Problem Three point Seventeen, part b? Must $G$ itself have a common symplectic frequency $\\nu_G>0$ and satisfy $u_j(G)=\\nu_G$ for every $j$? If a state $F$ in the class has a common symplectic frequency $\\nu_F>0$ and satisfies $u_j(F)=\\nu_F$ for every $j$, must $F$ have the same action–angle probability law as $G$?",
+      "title": "Dinov’s conjecture on uniqueness of saturation under phase equipartition"
+    },
+    "zh": {
+      "contribution": "该子款断言相位均分乘积比较态自身同时达到各自由度的界，并且所有同时达到各界的状态都具有该比较态的概率律。",
+      "credit": "Ivo D. Dinov 在 arXiv:2607.07851v1 提出本款。固定版本的 Trureturing Blueprint 将第四谐波书面反例归功于 Wenlin Zhang、Haobo Ma 和 Ivo D. Dinov。",
+      "motivation": "给定联合作用量边缘与熵下界，猜想追问各自由度的协方差面积同时达界能否确定整个状态的概率律。",
+      "statement": "任取整数 $n\\ge 2$、实数熵阈值 $s$ 和 $(0,\\infty)^n$ 上的联合作用量密度 $r$。考虑熵至少为 $s$ 且联合作用量边缘密度为 $r$ 的状态。设这个类中存在相位均分乘积态 $G$。$G$ 是否是该类中唯一同时达到问题三点十七第二款各自由度界的状态？$G$ 自身是否必有某个共同的辛频率 $\\nu_G>0$，且对每个 $j$ 均有 $u_j(G)=\\nu_G$？若类中某状态 $F$ 有某个共同的辛频率 $\\nu_F>0$，且对每个 $j$ 均有 $u_j(F)=\\nu_F$，那么 $F$ 的作用量–角变量概率律是否必与 $G$ 相同？",
+      "title": "迪诺夫相位均分猜想中的饱和唯一性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-101750-857B-DinovPhaseEquipartitionSaturationUniqueness",
+  "review_scope": {
+    "boundary_cases": "The class may lack a feasible product comparator. Density equality is up to reference null sets, the real floor excludes negative infinite entropy, and the comparator's common spectrum is part of its attainment obligation.",
+    "correspondence": {
+      "conclusion": "G itself has a positive common frequency and attains every block bound. Any admissible F attaining every bound at its independently quantified positive common frequency has the law of G.",
+      "correspondence": "Both language versions and the Lean conclusion give comparator attainment and uniqueness of the attaining probability law.",
+      "definitions": "Use angular length, positive action volume, the actual Cartesian covariance, within-pair area scales and a constant positive Williamson spectrum.",
+      "hypotheses": "Fix n ≥ 2, real entropy floor s and joint action density r. Assume an admissible phase-uniform product comparator G.",
+      "reviewer": "site-review-zsuAEQO6DgVD3AMS9I3-ibveB03L-AgD0tXyYppeCXc",
+      "scope": "The source is the static state-law assertion in clause (iii). Clauses (i), (ii), the per-orbit inequality itself and the subsequent semigroup fixed-point claim have distinct statements.",
+      "source_statement": "Conjecture 3.22(iii) identifies the existing phase-equipartitioned product state as the unique state attaining the bounds in Problem 3.17(b) for all degrees of freedom."
+    },
+    "dependencies": "Use the paper's conventions, the action–angle chart of Lemma 2.3, conditional uniformity in Definition 2.4, Williamson form in Theorem 3.13, block area in Theorem 3.16 and the equal-spectrum bound of Problem 3.17(b).",
+    "domains": "Finite dimension at least two, circular angles, strictly positive actions, probability densities and admissible states with finite, positive-definite actual covariance.",
+    "nonvacuity": "The fixed Blueprint constructs two admissible states at n = 2, s = 0 and a common joint exponential action marginal. Each attains all bounds at frequency one and their probability laws differ.",
+    "preparer": "site-publication-fbfd31578efd15df51df2093eeda79a8fc16030d",
+    "reviewer": "site-review-zsuAEQO6DgVD3AMS9I3-ibveB03L-AgD0tXyYppeCXc",
+    "source_sha256": "614886fd6e0138970333070be07ae2b8db24387d328fa695f058b6fc1799336f",
+    "target_digest": "7674d643761b57a7a7ef8629fd77cf69da0c99f0f15834a0f8252a1b85f7d55f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivo D. Dinov"
+    ],
+    "locator": "Section Three point Five, Conjecture Three point Twenty-Two, clause three, page thirteen. The cited bound is Problem Three point Seventeen, part b, page eleven.",
+    "path": "README.md",
+    "prior_credit": "Ivo D. Dinov posed the clause. The fixed Trureturing Blueprint credits the fourth-harmonic counterexample to Wenlin Zhang, Haobo Ma and Ivo D. Dinov.",
+    "revision": "fbfd31578efd15df51df2093eeda79a8fc16030d",
+    "sha256": "614886fd6e0138970333070be07ae2b8db24387d328fa695f058b6fc1799336f"
+  },
+  "source_digest": "614886fd6e0138970333070be07ae2b8db24387d328fa695f058b6fc1799336f",
+  "sources": {
+    "README.md": {
+      "sha256": "614886fd6e0138970333070be07ae2b8db24387d328fa695f058b6fc1799336f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set in\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    let Actions := Fin n → ℝ\n    let Coordinates := Fin n → ℝ × ℝ\n    let Index := Fin n × Bool\n    let angleVolume : Measure ℝ := volume.restrict (Ico (-Real.pi) Real.pi)\n    let actionVolume : Measure ℝ := volume.restrict (Ioi (0 : ℝ))\n    let base : Measure Coordinates :=\n      Measure.pi (fun _ : Fin n => angleVolume.prod actionVolume)\n    let actionBase : Measure Actions := Measure.pi (fun _ : Fin n => actionVolume)\n    let law (f : Coordinates → ℝ) : Measure Coordinates :=\n      base.withDensity (fun x => ENNReal.ofReal (f x))\n    let actionLaw (r : Actions → ℝ) : Measure Actions :=\n      actionBase.withDensity (fun J => ENNReal.ofReal (r J))\n    let actionProjection (x : Coordinates) : Actions := fun j => (x j).2\n    let chart (x : Coordinates) : Coordinates := fun j =>\n      let radius := Real.sqrt (2 * (x j).2)\n      (radius * Real.sin (x j).1, radius * Real.cos (x j).1)\n    let cartesianLaw (f : Coordinates → ℝ) : Measure Coordinates :=\n      Measure.map chart (law f)\n    let coord (i : Index) (x : Coordinates) : ℝ :=\n      if i.2 then (x i.1).2 else (x i.1).1\n    let covariance (f : Coordinates → ℝ) : Matrix Index Index ℝ := fun i k =>\n      ProbabilityTheory.covariance (coord i) (coord k) (cartesianLaw f)\n    let entropy (f : Coordinates → ℝ) : ℝ :=\n      -(∫ x, f x * Real.log (f x) ∂base)\n    let admissible (s : ℝ) (r : Actions → ℝ) (f : Coordinates → ℝ) : Prop :=\n      Measurable f ∧ (∀ᵐ x ∂base, 0 ≤ f x) ∧ IsProbabilityMeasure (law f) ∧\n      Measure.map actionProjection (law f) = actionLaw r ∧\n      Integrable (fun x => f x * Real.log (f x)) base ∧ s ≤ entropy f ∧\n      (∀ i : Index, MemLp (coord i) 2 (cartesianLaw f)) ∧ (covariance f).PosDef\n    let phaseUniformProduct (r : Actions → ℝ) (g : Coordinates → ℝ) : Prop :=\n      (g =ᵐ[base] fun x => r (actionProjection x) / (2 * Real.pi) ^ n) ∧\n      ∃ a : Fin n → ℝ → ℝ,\n        (∀ j : Fin n, Measurable (a j) ∧ (∀ᵐ J ∂actionVolume, 0 ≤ a j J) ∧\n          IsProbabilityMeasure (actionVolume.withDensity (fun J => ENNReal.ofReal (a j J)))) ∧\n        (r =ᵐ[actionBase] fun J => Finset.prod Finset.univ (fun j : Fin n => a j (J j)))\n    let omega : Matrix Index Index ℝ := fun i k =>\n      if i.1 = k.1 then\n        if i.2 = k.2 then 0 else if i.2 then -1 else 1\n      else 0\n    let uniformSpectrum (ν : ℝ) (f : Coordinates → ℝ) : Prop :=\n      ∃ S : Matrix Index Index ℝ,\n        S * omega * S.transpose = omega ∧\n        S * covariance f * S.transpose = Matrix.diagonal (fun _ : Index => ν)\n    let uncertainty (f : Coordinates → ℝ) (j : Fin n) : ℝ :=\n      let C := covariance f\n      Real.sqrt (C (j, false) (j, false) * C (j, true) (j, true) -\n        C (j, false) (j, true) * C (j, true) (j, false))\n    ∀ (s : ℝ) (r : Actions → ℝ) (G : Coordinates → ℝ),\n      Measurable r → (∀ᵐ J ∂actionBase, 0 ≤ r J) → IsProbabilityMeasure (actionLaw r) →\n      admissible s r G → phaseUniformProduct r G →\n      (∃ ν : ℝ, 0 < ν ∧ uniformSpectrum ν G ∧ ∀ j : Fin n, uncertainty G j = ν) ∧\n      (∀ (ν : ℝ) (F : Coordinates → ℝ), 0 < ν → admissible s r F →\n        uniformSpectrum ν F → (∀ j : Fin n, uncertainty F j = ν) → law F = law G)\n",
+    "state": "preparing",
+    "target_digest": "7674d643761b57a7a7ef8629fd77cf69da0c99f0f15834a0f8252a1b85f7d55f"
+  },
+  "target_id": "proposition"
+}

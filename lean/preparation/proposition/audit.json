@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If the class contains no admissible product comparator, the assertion imposes no obligation for those parameters.",
+      "clause": "common-class",
+      "conclusion": "Both obligations are stated within the fixed class, and every competitor F satisfies admissibility with the same s and r.",
+      "definitions": "The class uses a single lower entropy bound and a single joint pushforward law for the action tuple.",
+      "dependencies": "The first two lines of Conjecture 3.22 supply the dimension, entropy, marginal and comparator conditions.",
+      "hypotheses": "The premise supplies an admissible phase-equipartitioned product state G for these same parameters.",
+      "nonvacuity": "The Blueprint exhibits an admissible comparator at n = 2, s = 0 and the product of unit exponential action densities.",
+      "quantifiers": "Fix an arbitrary natural dimension n ≥ 2, a real entropy floor s and a joint action density r.",
+      "scope_and_credit": "The clause concerns state-level saturation at a class specified by Dinov, with a lower bound on each state's entropy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing densities on sets of reference measure zero preserves the laws. Probabilities may vanish on subsets of the support.",
+      "clause": "probability-densities",
+      "conclusion": "Projecting the state law onto all action coordinates at once gives the prescribed joint probability law.",
+      "definitions": "The laws are formed with densities relative to products of angular length and restricted Lebesgue action measure.",
+      "dependencies": "Definition 2.4 supplies the density and marginal interpretation. Conjecture 3.22 fixes the joint marginal.",
+      "hypotheses": "Measurability, almost-everywhere nonnegativity and probability normalization are explicit for f and r. The factors of r carry the same conditions.",
+      "nonvacuity": "The displayed uniform and fourth-harmonic densities are measurable, nonnegative and normalized.",
+      "quantifiers": "The density requirements apply to each G and F. The outer premises also quantify a normalized joint density r.",
+      "scope_and_credit": "These conditions express the probability-density setting of Dinov's static clause using Borel representatives of the densities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero density contributes zero. A Gaussian reference bounds the positive entropy part using finite second moments. The real floor excludes negative infinite entropy.",
+      "clause": "reference-volume-entropy",
+      "conclusion": "The resulting entropy is a real number with the paper's volume normalization and is tested against s.",
+      "definitions": "The half-open angular interval realizes the circle with length 2π. Use the negative natural-log density integral.",
+      "dependencies": "The paper's conventions fix angle measure and natural logarithms. Lemma 2.3 transports volume and Theorem 3.16 uses finite covariance and entropy above negative infinity.",
+      "hypotheses": "Both states have square-integrable Cartesian coordinates and entropy at least the same real s. Lean explicitly requires log-density integrability.",
+      "nonvacuity": "The fixed pair of written witnesses has integrable log densities and both entropies are at least zero.",
+      "quantifiers": "The same reference measures and entropy definition apply to each admissible state independently.",
+      "scope_and_credit": "The real entropy integral represents Dinov's finite-covariance saturation setting with the stated floor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strictly positive action gives the punctured plane. The half-open choice of angle representative gives each nonzero point a single preimage.",
+      "clause": "covariance-area",
+      "conclusion": "Lean uses the square root of the principal-block determinant, expanding it as diagonal product minus off-diagonal product.",
+      "definitions": "The actual pushforward uses q equal to radius times sine and p equal to radius times cosine. The covariance is formed under that pushforward.",
+      "dependencies": "Lemma 2.3 gives the chart. Theorem 3.16 defines the within-pair area scale using the actual covariance.",
+      "hypotheses": "Positive definiteness applies to the full covariance and yields positive definite two-by-two principal blocks.",
+      "nonvacuity": "Both fourth-harmonic witnesses have actual covariance I₄ with every principal block equal to I₂.",
+      "quantifiers": "The chart acts on each pair and both Cartesian coordinates are square-integrable in every degree of freedom.",
+      "scope_and_credit": "This recovers the area scale Dinov uses in Problem 3.17(b) in the paper's pair order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Conditional phase uniformity is required on marginally supported fibers. Product action factors may have distinct means.",
+      "clause": "product-comparator",
+      "conclusion": "The density of G is determined up to reference null sets by r and the uniform angular law.",
+      "definitions": "Conditional uniformity against angular length has constant density (2π)⁻ⁿ on the angular torus.",
+      "dependencies": "Definition 2.4 identifies phase equipartition with uniform conditional phase. Conjecture 3.22 also specifies a product state.",
+      "hypotheses": "G is a phase-uniform product and is already admissible at s and r. F is tested for admissibility and saturation.",
+      "nonvacuity": "Two normalized unit exponential action factors give the Blueprint's feasible joint marginal.",
+      "quantifiers": "For each coordinate there is a one-dimensional probability density, and the joint r factors into their product almost everywhere.",
+      "scope_and_credit": "The assumptions express the particular comparator named by Dinov, including its possibly empty domain of existence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The symplectic form is nondegenerate, so a square matrix preserving it is invertible. Each saturation certificate uses a strictly positive frequency.",
+      "clause": "common-spectrum",
+      "conclusion": "Preservation of the symplectic form and a constant diagonal Williamson form certify a common frequency in every pair.",
+      "definitions": "The symplectic form is block diagonal with the sign convention of the paper in pair order.",
+      "dependencies": "Theorem 3.13 supplies Williamson normal form and Problem 3.17(b) gives the bound on an equal-spectrum orbit.",
+      "hypotheses": "The covariance is positive definite. The two saturation branches separately require a positive frequency.",
+      "nonvacuity": "In the written example, conjugating I₄ by I₄ certifies frequency one for each state.",
+      "quantifiers": "For a given positive frequency there exists a real symplectic congruence matrix of size 2n by 2n.",
+      "scope_and_credit": "The certificate encodes the domain of the bound cited by Dinov's simultaneous saturation assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Product action laws with unequal finite means can give unequal Williamson frequencies of G. The existential conjunct retains the resulting obligation in that case.",
+      "clause": "comparator-attainment",
+      "conclusion": "The existential first conjunct places G in the set of simultaneous saturators.",
+      "definitions": "Saturation combines membership in the equal-spectrum domain with equality in each within-pair bound.",
+      "dependencies": "Dinov's wording identifies the comparator as the unique attaining state, and Problem 3.17(b) supplies its equal-spectrum domain.",
+      "hypotheses": "The product and the shared admissibility conditions supply the premises. The common spectrum of G is required in the conclusion.",
+      "nonvacuity": "The uniform comparator in the fourth-harmonic application meets the existential conjunct at frequency one.",
+      "quantifiers": "For every admissible product comparator G there exists ν_G > 0 with a constant Williamson spectrum and all j satisfy u_j(G) = ν_G.",
+      "scope_and_credit": "This is the attainment part of Conjecture 3.22(iii) and it appears explicitly in the revised English and Chinese texts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The spectrum is tested separately for each state, and equality of one block alone cannot satisfy the all-j premise.",
+      "clause": "uniqueness-of-laws",
+      "conclusion": "Every simultaneous saturator belongs to the single law represented by G. Together with G's attainment, this is unique attainment.",
+      "definitions": "Equality compares the full action–angle probability measures, which identifies densities almost everywhere.",
+      "dependencies": "The equality condition uses Problem 3.17(b) and the state-level wording of Dinov's clause.",
+      "hypotheses": "F has the same joint action marginal and entropy floor and meets its own common-spectrum certificate and all block equalities.",
+      "nonvacuity": "The Blueprint shows that two different laws can meet both states' premises with common covariance I₄ and frequency one.",
+      "quantifiers": "For every F and independently quantified positive ν_F, the hypotheses of admissibility and simultaneous saturation entail equality of source laws.",
+      "scope_and_credit": "Dinov posed the claim. The fourth-harmonic written counterexample is credited to Wenlin Zhang, Haobo Ma and Ivo D. Dinov.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fc08a07f4370308056b224fc80d6946ca189918ba7a38b22a3ccdf218922eb71",
+  "repository": "lean4human/L4H-20261211-101750-857B-DinovPhaseEquipartitionSaturationUniqueness",
+  "reviewer_operation": "site-review-zsuAEQO6DgVD3AMS9I3-ibveB03L-AgD0tXyYppeCXc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The unique-state wording in Conjecture 3.22(iii) requires membership of G in the set of all-block saturators and equality of the law of each such state with G. Both obligations appear explicitly. The two states share n, s and r. G and F use independent positive common-frequency quantifiers, and the equal-spectrum and block-area definitions follow Theorems 3.13 and 3.16 and Problem 3.17(b). The probability-density premises follow the conventions and Definition 2.4. Lemma 2.3 gives the volume convention for the action–angle chart. Finite second moments make the positive part of differential entropy finite by Gaussian comparison, and the real floor excludes negative infinite entropy. Thus explicit log-integrability represents the finite entropy on this domain. The fourth-harmonic written witness tests the state-law conclusion, with distinct probability laws and identical covariance.",
+  "source_digest": "614886fd6e0138970333070be07ae2b8db24387d328fa695f058b6fc1799336f",
+  "target_id": "proposition"
+}
