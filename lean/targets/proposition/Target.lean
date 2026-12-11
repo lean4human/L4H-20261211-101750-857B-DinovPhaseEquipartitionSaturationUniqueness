@@ -53,6 +53,6 @@ def wishpool_target_prop : Prop :=
     ∀ (s : ℝ) (r : Actions → ℝ) (G : Coordinates → ℝ),
       Measurable r → (∀ᵐ J ∂actionBase, 0 ≤ r J) → IsProbabilityMeasure (actionLaw r) →
       admissible s r G → phaseUniformProduct r G →
-      (∀ ν : ℝ, 0 < ν → uniformSpectrum ν G → ∀ j : Fin n, uncertainty G j = ν) ∧
+      (∃ ν : ℝ, 0 < ν ∧ uniformSpectrum ν G ∧ ∀ j : Fin n, uncertainty G j = ν) ∧
       (∀ (ν : ℝ) (F : Coordinates → ℝ), 0 < ν → admissible s r F →
         uniformSpectrum ν F → (∀ j : Fin n, uncertainty F j = ν) → law F = law G)
